@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="MoryPaste 通过局域网在 Android 手机和 Windows 电脑之间互传文件与剪贴板文字。手机截图发送到电脑后，可直接粘贴。">
+  <meta name="description" content="MoryPaste 通过局域网在 Android 手机和 Windows 电脑之间互传文件与剪贴板文字。手机截图发送到电脑后，可直接粘贴。Windows 工具箱也支持 Android 手机投屏。">
   <meta name="theme-color" content="#f7f9fe">
   <title>MoryPaste · 手机截图发到电脑，直接粘贴</title>
   <link rel="icon" href="assets/morypaste-icon.png" type="image/png">
@@ -15,12 +15,12 @@
     "@id": "https://morypaste.morydeng.chatgpt.site/#app",
     "name": "MoryPaste",
     "url": "https://morypaste.morydeng.chatgpt.site/",
-    "description": "MoryPaste 通过局域网在 Android 手机和 Windows 电脑之间互传文件与剪贴板文字。手机截图发送到电脑后，可直接粘贴。",
+    "description": "MoryPaste 通过局域网在 Android 手机和 Windows 电脑之间互传文件与剪贴板文字。手机截图发送到电脑后，可直接粘贴。Windows 工具箱也支持 Android 手机投屏。",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": ["Android", "Windows"],
     "sameAs": "https://github.com/xiaodeng2025/MoryPaste",
     "downloadUrl": [
-      "https://github.com/xiaodeng2025/MoryPaste/releases/download/v0.6.13/MoryPaste-0.6.13-Setup.exe",
+      "https://github.com/xiaodeng2025/MoryPaste/releases/download/v0.6.14/MoryPaste-0.6.14-Setup.exe",
       "https://github.com/xiaodeng2025/MoryPaste/releases/download/android-v0.5.11/MoryPaste-Android-0.5.11.apk"
     ]
   }
@@ -43,9 +43,9 @@
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title">手机截图发到电脑，<br><span>直接 Ctrl+V。</span></h1>
-        <p>用 Android 的系统分享，把图片、视频和文件发到 Windows。也能从电脑把文件发回手机，并在两端收发剪贴板文字。两端在同一局域网，扫码配对后即可使用。</p>
+        <p>用 Android 的系统分享，把图片、视频和文件发到 Windows。也能从电脑把文件发回手机，并在两端收发剪贴板文字，也可以在 Windows 上投屏和操作 Android 手机。两端在同一局域网，扫码配对后即可使用。</p>
         <div class="actions">
-          <a class="button primary" href="https://github.com/xiaodeng2025/MoryPaste/releases/download/v0.6.13/MoryPaste-0.6.13-Setup.exe">下载 Windows</a>
+          <a class="button primary" href="https://github.com/xiaodeng2025/MoryPaste/releases/download/v0.6.14/MoryPaste-0.6.14-Setup.exe">下载 Windows</a>
           <a class="button" href="https://github.com/xiaodeng2025/MoryPaste/releases/download/android-v0.5.11/MoryPaste-Android-0.5.11.apk">下载 Android</a>
         </div>
         <p class="hero-meta">安装包由 GitHub 提供</p>
@@ -120,12 +120,17 @@
       </ul>
     </section>
 
+    <section class="section feature-section wrap" id="phone-projection">
+      <h2>在电脑上看和操作手机</h2>
+      <p>Windows 0.6.14 起，在「工具箱 → 手机投屏」可查看和操作 Android 手机。首次点击「下载并启用」会从 scrcpy 官方 GitHub 下载并校验组件，之后可离线使用。可通过 USB 或 Android 系统无线调试连接。</p>
+    </section>
+
     <section class="section wrap" id="download" aria-labelledby="download-title">
       <div class="download-panel">
         <div><h2 id="download-title">下载 MoryPaste</h2><p>先装电脑端和手机端，再扫码配对。</p></div>
         <div class="download-side">
           <div class="actions">
-            <a class="button primary" href="https://github.com/xiaodeng2025/MoryPaste/releases/tag/v0.6.13">Windows 0.6.13</a>
+            <a class="button primary" href="https://github.com/xiaodeng2025/MoryPaste/releases/tag/v0.6.14">Windows 0.6.14</a>
             <a class="button" href="https://github.com/xiaodeng2025/MoryPaste/releases/tag/android-v0.5.11">Android 0.5.11</a>
           </div>
           <p class="download-note">Windows 安装包尚未签名，可能遇到系统拦截。 <a href="https://github.com/xiaodeng2025/MoryPaste/issues/5">查看说明</a></p>

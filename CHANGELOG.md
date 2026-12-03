@@ -2,6 +2,12 @@
 
 正式版的安装包、SHA-256 和更新说明见对应 Release。待办项的进度以对应 Issue 为准。
 
+## 0.6.14 · 2026-12-03
+
+- Windows 0.6.14 起，可在「工具箱 → 手机投屏」查看和操作已授权的 Android 手机。首次点击「下载并启用」时联网下载并校验 scrcpy 官方组件，之后可离线复用。可使用 USB 或 Android 系统无线调试连接。
+
+[Windows 0.6.14 发布与下载](https://github.com/xiaodeng2025/MoryPaste/releases/tag/v0.6.14)
+
 ## 0.6.13 · 2026-11-28
 
 - 支持从 Windows 向已配对的 Android 手机传送文件。手机接受后开始传输，Windows 显示确认倒计时、进度和结果。需要 Android 0.5.11 或更新版本。
