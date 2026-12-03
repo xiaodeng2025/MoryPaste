@@ -21,9 +21,10 @@ datas += [
     (str(WINDOWS_DIR / "index.html"), "."),
     (str(WINDOWS_DIR / "desktop.css"), "."),
     (str(WINDOWS_DIR / "desktop.js"), "."),
-    (str(WINDOWS_DIR / "desktop_resources"), "desktop_resources"),
     (str(WINDOWS_DIR / "firewall_rule.ps1"), "."),
 ]
+datas.extend((str(resource), 'desktop_resources')
+             for resource in (WINDOWS_DIR / 'desktop_resources').iterdir() if resource.is_file())
 
 import os
 if os.environ.get('SENDTOCOPYQ_BUILD_TEST') == '1':

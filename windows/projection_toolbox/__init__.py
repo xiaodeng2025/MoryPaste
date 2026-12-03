@@ -1,0 +1,1 @@
+"""MoryPaste phone projection window."""

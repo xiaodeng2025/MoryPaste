@@ -54,6 +54,15 @@ h2 { font-size: 16px; line-height: 1.5; font-weight: 600; margin: 0; }
 .footnote { margin: 14px 0 0; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
 .card.compact { padding: 0 16px; }
+.toolbox-entry { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 14px; }
+.toolbox-entry-icon { display: grid; place-items: center; height: 44px; border-radius: 10px; background: #eaf2ff; color: var(--blue); }
+.toolbox-entry-icon svg { width: 22px; height: 22px; }
+.toolbox-entry h2 { margin: 0 0 4px; font-size: 16px; }
+.toolbox-entry p { margin: 0; color: var(--muted); }
+.toolbox-install { margin-top: 12px; }
+.toolbox-install h2 { margin: 0; font-size: 16px; }
+.toolbox-install p { margin: 8px 0 12px; color: var(--muted); }
+.toolbox-install progress { display: block; width: min(100%, 350px); accent-color: var(--blue); }
 .text-button { background: none; border: 0; padding: 3px 0; color: #205bbd; font-size: 14px; white-space: nowrap; }
 .text-button:hover { text-decoration: underline; }
 .primary, .secondary, .danger { display: inline-flex; justify-content: center; align-items: center; gap: 7px; border-radius: 5px; border: 1px solid transparent; min-height: 36px; padding: 6px 12px; font-size: 14px; white-space: nowrap; }

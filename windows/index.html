@@ -11,7 +11,7 @@
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
 </defs></svg>
-<aside class="sidebar"><div class="brand"><div class="brand-icon morypaste-brand"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjQ0IiByeD0iOSIgZmlsbD0iIzI1NjNFQiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMCwxM0gxOFYxNkgxM1YzNUgzMFYzMUgzM1YzOEgxMFoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjUsMTNIMzNWMjBIMzBWMTZIMjVaIi8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTE3LDEwSDI2VjE2SDE3WiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xOCwyNEgzM0wyOSwyMEwzMiwxOEwzOSwyNVYyN0wzMiwzNEwyOSwzMkwzMywyOEgxOFoiLz48L3N2Zz4="></div><div><strong>MoryPaste</strong></div></div><nav aria-label="主导航"><button class="nav active" data-page="home" aria-current="page"><svg><use href="#i-home"/></svg>首页</button><button class="nav" data-page="clipboard"><svg aria-hidden="true"><use href="#i-clipboard"/></svg>剪贴板</button><button class="nav" data-page="settings"><svg><use href="#i-settings"/></svg>设置</button><button class="nav" data-page="about"><svg><use href="#i-info"/></svg>关于</button></nav><div class="sidebar-bottom"><span class="local-mark"><span class="dot"></span>仅在局域网内传输</span></div></aside>
+<aside class="sidebar"><div class="brand"><div class="brand-icon morypaste-brand"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjQ0IiByeD0iOSIgZmlsbD0iIzI1NjNFQiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMCwxM0gxOFYxNkgxM1YzNUgzMFYzMUgzM1YzOEgxMFoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjUsMTNIMzNWMjBIMzBWMTZIMjVaIi8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTE3LDEwSDI2VjE2SDE3WiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xOCwyNEgzM0wyOSwyMEwzMiwxOEwzOSwyNVYyN0wzMiwzNEwyOSwzMkwzMywyOEgxOFoiLz48L3N2Zz4="></div><div><strong>MoryPaste</strong></div></div><nav aria-label="主导航"><button class="nav active" data-page="home" aria-current="page"><svg><use href="#i-home"/></svg>首页</button><button class="nav" data-page="clipboard"><svg aria-hidden="true"><use href="#i-clipboard"/></svg>剪贴板</button><button class="nav" data-page="toolbox" id="toolboxNav" hidden><svg aria-hidden="true"><use href="#i-monitor"/></svg>工具箱</button><button class="nav" data-page="settings"><svg><use href="#i-settings"/></svg>设置</button><button class="nav" data-page="about"><svg><use href="#i-info"/></svg>关于</button></nav><div class="sidebar-bottom"><span class="local-mark"><span class="dot"></span>仅在局域网内传输</span></div></aside>
 <main>
 <section class="page active" id="page-home"><header><h1>首页</h1></header>
 <div class="hero">
@@ -113,6 +113,16 @@
     <div class="input-row"><input id="copyqPath" spellcheck="false" placeholder="copyq.exe 的完整路径"><button id="saveSettings" class="secondary">检查并保存</button></div>
     <p id="copyqStatus" class="hint" role="status">—</p>
   </details>
+</div>
+</section>
+<section class="page" id="page-toolbox"><header><h1>工具箱</h1></header>
+<div class="card toolbox-entry"><div class="toolbox-entry-icon" aria-hidden="true"><svg><use href="#i-device"/></svg></div><div><h2>手机投屏</h2><p>通过 USB 或无线连接，在电脑上查看和操作手机。</p></div><button class="primary" id="openToolbox">打开投屏工具</button></div>
+<div class="card toolbox-install" id="toolboxInstall" hidden>
+<h2>投屏组件尚未安装</h2>
+<p>首次使用需要从 scrcpy 官方 GitHub 下载投屏组件（约 <span id="toolboxDownloadSize"></span>）。</p>
+<progress id="toolboxDownloadProgress" aria-label="投屏组件下载进度" hidden></progress>
+<p id="toolboxDownloadStatus" role="status" hidden></p>
+<button class="primary" id="installToolbox">下载并启用</button>
 </div>
 </section>
 <section class="page" id="page-settings"><header><div><h1>设置</h1></div></header><div id="receiveSettings" hidden>

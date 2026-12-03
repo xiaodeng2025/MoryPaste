@@ -25,6 +25,62 @@ catch(error){
 return result;
 }
 async function bridge(method,...args){if(!window.pywebview?.api)throw Error('此功能请在 MoryPaste 桌面客户端中使用');return window.pywebview.api[method](...args);}
+const openToolbox = byId('openToolbox');
+const installToolbox = byId('installToolbox');
+if (openToolbox && installToolbox) {
+  const panel = byId('toolboxInstall');
+  const status = byId('toolboxDownloadStatus');
+  const download = byId('toolboxDownloadProgress');
+  const launch = async () => {
+    const result = await bridge('open_toolbox');
+    panel.hidden = !result.needsInstall;
+    if (result.needsInstall) {
+      byId('toolboxDownloadSize').textContent = `${(result.size / 1_000_000).toFixed(1)} MB`;
+      installToolbox.focus();
+    } else if (result.alreadyOpen && !result.activated) {
+      toast('投屏工具已打开，可以从任务栏切回。');
+    }
+  };
+  openToolbox.onclick = async () => {
+    openToolbox.disabled = true;
+    try { await launch(); }
+    catch { toast('无法打开投屏工具，请重新打开 MoryPaste 后重试。', true); }
+    finally { openToolbox.disabled = false; }
+  };
+  installToolbox.onclick = async () => {
+    openToolbox.disabled = installToolbox.disabled = true;
+    download.value = 0;
+    download.hidden = status.hidden = false;
+    status.textContent = '正在从官方来源下载…';
+    const timer = setInterval(async () => {
+      try {
+        const value = await bridge('toolbox_download_progress');
+        if (installToolbox.disabled && value.phase !== 'idle') {
+          download.max = value.total;
+          download.value = value.bytes;
+          status.textContent = value.phase === 'verify' ? '正在校验和准备组件…' :
+            `正在下载… ${Math.floor(100 * value.bytes / value.total)}%`;
+        }
+      } catch { /* The installation result still reports success or failure. */ }
+    }, 350);
+    try {
+      const result = await bridge('install_toolbox');
+      if (result.error) throw Error(result.error);
+      panel.hidden = true;
+      await launch();
+    } catch (error) {
+      if (panel.hidden) toast('组件已下载，暂时无法打开投屏工具。请重试。', true);
+      else {
+        status.textContent = error.message || '下载未完成，请重试。';
+        installToolbox.textContent = '重试下载';
+      }
+    } finally {
+      clearInterval(timer);
+      download.hidden = true;
+      openToolbox.disabled = installToolbox.disabled = false;
+    }
+  };
+}
 function closeDialog(d){d.close();if(d.id==='pairDialog')resetPairDialog();if(d.id==='confirmDialog')pendingRevoke=null;}
 window.stcqEscape=()=>{const opened=[...document.querySelectorAll('dialog[open]')];if(opened.length)closeDialog(opened.at(-1));else bridge('hide_window').catch(()=>{});};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();window.stcqEscape();}},true);
@@ -591,6 +647,8 @@ async function showAndroidGuide() {
 
 function enableDesktopLinks() {
   const visible = Boolean(window.pywebview?.api);
+  const toolboxNav = byId('toolboxNav');
+  if (toolboxNav) toolboxNav.hidden = !visible;
   document.querySelectorAll('[data-android-guide]').forEach(button => {
     button.hidden = !visible;
     button.onclick = showAndroidGuide;

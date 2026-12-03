@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import ctypes
+import http.client
 import json
 import logging
 import os
@@ -30,6 +31,7 @@ from PIL import Image
 from process_manager import CoreStartupError, ExistingReceiverError, ReceiverProcessManager
 from desktop_settings import APP_VERSION, DesktopSettings
 from management_view import recent_receipts
+from projection_toolbox import component as projection_component
 import firewall_access
 from update_check import ANDROID_FALLBACK_PAGE, android_release_page, check_update, download_installer, verify_installer
 
@@ -585,6 +587,9 @@ class DesktopApi:
         self._update_installer: tuple[str, str] | None = None
         self._update_lock = threading.Lock()
         self._lock = threading.Lock()
+        self._toolbox_process: subprocess.Popen | None = None
+        self._toolbox_install_lock = threading.Lock()
+        self._toolbox_progress = {"phase": "idle", "bytes": 0, "total": projection_component.SIZE}
         self._firewall_cache_at = 0.0
         self._lan_lock = threading.Lock()
         self._firewall_status: dict[str, Any] = {"authorized": None, "reason": "正在读取授权状态。"}
@@ -593,6 +598,55 @@ class DesktopApi:
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         with opener.open(DASHBOARD_URL + "api/state", timeout=3) as response:
             return json.loads(response.read().decode("utf-8"))
+
+    def open_toolbox(self) -> dict:
+        if not projection_component.is_ready(projection_component.runtime_path(APP_DATA)):
+            return {"needsInstall": True, "size": projection_component.SIZE}
+        with self._lock:
+            if self._toolbox_process is not None and self._toolbox_process.poll() is None:
+                from projection_toolbox.projection_controls import activate, find_window
+
+                hwnd = find_window(self._toolbox_process.pid)
+                if hwnd:
+                    activate(hwnd)
+                return {"alreadyOpen": True, "activated": bool(hwnd)}
+            command = [sys.executable]
+            env = os.environ.copy()
+            if getattr(sys, "frozen", False):
+                env["PYINSTALLER_RESET_ENVIRONMENT"] = "1"
+            else:
+                command.append(str(Path(__file__).resolve()))
+            self._toolbox_process = subprocess.Popen(
+                [*command, "--toolbox"], cwd=INSTALL_DIR, env=env, creationflags=subprocess.CREATE_NO_WINDOW,
+            )
+        return {"alreadyOpen": False}
+
+    def toolbox_download_progress(self) -> dict:
+        return self._toolbox_progress.copy()
+
+    def install_toolbox(self) -> dict:
+        if not self._toolbox_install_lock.acquire(blocking=False):
+            return {"error": "投屏组件正在下载，请稍等。"}
+
+        def progress(phase, count):
+            self._toolbox_progress = {"phase": phase, "bytes": count, "total": projection_component.SIZE}
+
+        try:
+            progress("download", 0)
+            projection_component.install(projection_component.runtime_path(APP_DATA), progress)
+            return {"installed": True}
+        except (urllib.error.URLError, http.client.HTTPException):
+            return {"error": "暂时无法从 scrcpy 官方 GitHub 下载。请检查网络后重试。"}
+        except TimeoutError:
+            return {"error": "下载超时。请检查网络后重试。"}
+        except ValueError as exc:
+            return {"error": str(exc)}
+        except (OSError, KeyError, zipfile.BadZipFile):
+            logging.exception("无法安装投屏组件")
+            return {"error": "无法安装投屏组件。请检查磁盘空间和目录权限后重试。"}
+        finally:
+            progress("idle", 0)
+            self._toolbox_install_lock.release()
 
     def send_files(self, device_id: str) -> dict:
         paths = self._client.window.create_file_dialog(webview.FileDialog.OPEN, allow_multiple=True)
@@ -910,6 +964,10 @@ class DesktopApi:
 
 
 def main() -> int:
+    if "--toolbox" in sys.argv:
+        from projection_toolbox.toolbox import run
+
+        return run()
     if "--check-clipboard-runtime" in sys.argv:
         from tempfile import TemporaryDirectory
         from clipboard_archive import ClipboardArchive
